@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Take Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            padding-bottom: 50px;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        }
+
+        .navbar-brand {
+            color: #fff !important;
+            font-weight: 700;
+        }
+
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            font-weight: 800;
+            color: #333;
+            letter-spacing: -1px;
+        }
+
+        .question-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            background: #fff;
+            margin-bottom: 30px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            background-color: #f8faff;
+            border-bottom: 1px solid #eef2f7;
+            padding: 20px;
+            font-weight: 700;
+            color: #4b6cb7;
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .form-check {
+            margin-bottom: 15px;
+            padding-left: 35px;
+        }
+
+        .form-check-input {
+            width: 20px;
+            height: 20px;
+            margin-left: -30px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .form-check-label {
+            font-size: 1rem;
+            color: #555;
+            cursor: pointer;
+            padding-left: 5px;
+            transition: color 0.1s;
+        }
+
+        .form-check:hover .form-check-label {
+            color: #000;
+        }
+
+        .btn-submit {
+            background-image: linear-gradient(to right, #00b09b, #96c93d);
+            border: none;
+            color: white;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(150, 201, 61, 0.4);
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(150, 201, 61, 0.6);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">QuizMaster</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title" th:text="${quiz.title}">Quiz Title</h1>
+
+        <form action="#" th:action="@{/submitQuiz}" method="POST">
+            <div th:each="question, i : ${quiz.questions}" class="question-card">
+                <div class="card-header">
+                    <span th:text="'Question ' + ${i.count}">Question 1</span>
+                </div>
+                <div class="card-body">
+                    <h5 class="mb-4" th:text="${question.text}">What is the capital of...?</h5>
+
+                    <div th:each="answer : ${question.answers}" class="form-check">
+                        <input class="form-check-input" type="radio" th:name="'q_' + ${question.id}"
+                            th:value="${answer.id}" required>
+                        <label class="form-check-label" th:text="${answer.text}">Answer Option</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-submit">Submit Answers</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+{
+  "title": "General Knowledge",
+  "questions": [
+    {
+      "type": "com.quizsystem.Question",
+      "data": {
+        "text": "What is the capital of Turkey?",
+        "answers": [
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Istanbul",
+              "isCorrect": false
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Ankara",
+              "isCorrect": true
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Izmir",
+              "isCorrect": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "com.quizsystem.Question",
+      "data": {
+        "text": "2+2 \u003d ?",
+        "answers": [
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "5",
+              "isCorrect": false
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "4",
+              "isCorrect": true
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "2",
+              "isCorrect": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "com.quizsystem.Question",
+      "data": {
+        "text": "Who is the founder of Turkey?",
+        "answers": [
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Ismet Inonu",
+              "isCorrect": false
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Mustafa Kemal Ataturk",
+              "isCorrect": true
+            }
+          },
+          {
+            "type": "com.quizsystem.Answer",
+            "data": {
+              "text": "Suleiman the Magnificent",
+              "isCorrect": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
